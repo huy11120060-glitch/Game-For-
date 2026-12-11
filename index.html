@@ -16,6 +16,9 @@
         <button class="nav-btn" id="btn-2048">🔢 2048</button>
         <button class="nav-btn" id="btn-memory">🧠 Lật Thẻ Trí Nhớ</button>
         <button class="nav-btn" id="btn-aim">🎯 Aim Lab</button>
+        <button class="nav-btn" id="btn-snake">🐍 Rắn Săn Mồi</button>
+        <button class="nav-btn" id="btn-apple">🍎 Hứng Táo</button>
+        <button class="nav-btn" id="btn-brick">🧱 Phá Gạch</button>
     </div>
 
     <div id="welcome-screen">
@@ -88,10 +91,77 @@
             <button class="action-btn back-btn" id="back-aim">Thoát ra sảnh</button>
         </div>
     </div>
+    <div id="game-snake" class="game-section">
+        <div class="aim-controls">
+            <select id="snake-diff" class="aim-select">
+                <option value="easy">🟢 Tốc độ: Dễ (Chậm)</option>
+                <option value="medium" selected>🟡 Tốc độ: Trung bình</option>
+                <option value="hard">🔴 Tốc độ: Khó (Nhanh)</option>
+            </select>
+            <button type="button" id="fullscreen-snake" class="aim-select" style="background:#00cec9; color:#1e1e2f;">⛶ Toàn màn hình</button>
+        </div>
+        <div class="stats">
+            <span>Điểm: <strong id="snake-score">0</strong></span>
+            <span>Kỷ lục: <strong id="snake-best">0</strong></span>
+            <span>Phím ⬅️⬆️⬇️➡️ / WASD</span>
+        </div>
+        <div class="game-board-wrap">
+            <canvas id="canvas-snake" class="game-canvas" width="400" height="400"></canvas>
+            <div id="modal-snake" class="game-modal" style="display: none;"></div>
+        </div>
+        <div class="btn-group">
+            <button class="action-btn" id="restart-snake">Chơi Lại</button>
+            <button class="action-btn" id="pause-snake" style="background:#0984e3;">Tạm Dừng</button>
+            <button class="action-btn back-btn" id="back-snake">Thoát ra sảnh</button>
+        </div>
+    </div>
+
+    <div id="game-apple" class="game-section">
+        <div class="stats">
+            <span>Điểm: <strong id="apple-score">0</strong></span>
+            <span>Kỷ lục: <strong id="apple-best">0</strong></span>
+            <span>Mạng: <strong id="apple-lives">❤️❤️❤️</strong></span>
+            <span>Cấp: <strong id="apple-level">1</strong></span>
+            <button type="button" id="fullscreen-apple" class="aim-select" style="padding: 3px 10px; font-size: 0.82rem; background:#00cec9; color:#1e1e2f;">⛶ Toàn màn hình</button>
+        </div>
+        <div class="game-hint">Di chuột hoặc dùng phím ⬅️➡️ / A D để hứng táo — tránh bom 💣!</div>
+        <div class="game-board-wrap">
+            <canvas id="canvas-apple" class="game-canvas" width="440" height="420"></canvas>
+            <div id="modal-apple" class="game-modal" style="display: none;"></div>
+        </div>
+        <div class="btn-group">
+            <button class="action-btn" id="restart-apple">Chơi Lại</button>
+            <button class="action-btn" id="pause-apple" style="background:#0984e3;">Tạm Dừng</button>
+            <button class="action-btn back-btn" id="back-apple">Thoát ra sảnh</button>
+        </div>
+    </div>
+
+    <div id="game-brick" class="game-section">
+        <div class="stats">
+            <span>Màn: <strong id="brick-level">1/5</strong></span>
+            <span>Điểm: <strong id="brick-score">0</strong></span>
+            <span>Kỷ lục: <strong id="brick-best">0</strong></span>
+            <span>Mạng: <strong id="brick-lives">❤️❤️❤️</strong></span>
+            <button type="button" id="fullscreen-brick" class="aim-select" style="padding: 3px 10px; font-size: 0.82rem; background:#00cec9; color:#1e1e2f;">⛶ Toàn màn hình</button>
+        </div>
+        <div class="game-hint">Di chuột hoặc phím ⬅️➡️ / A D điều khiển thanh đỡ — Click / Space để phóng bóng</div>
+        <div class="game-board-wrap">
+            <canvas id="canvas-brick" class="game-canvas" width="460" height="420"></canvas>
+            <div id="modal-brick" class="game-modal" style="display: none;"></div>
+        </div>
+        <div class="btn-group">
+            <button class="action-btn" id="restart-brick">Chơi Lại Từ Màn 1</button>
+            <button class="action-btn" id="pause-brick" style="background:#0984e3;">Tạm Dừng</button>
+            <button class="action-btn back-btn" id="back-brick">Thoát ra sảnh</button>
+        </div>
+    </div>
 
     <script src="script.js"></script>
     <script src="game2048.js"></script>
     <script src="memory.js"></script>
     <script src="aim.js"></script>
+    <script src="snake.js"></script>
+    <script src="apple.js"></script>
+    <script src="brick.js"></script>
 </body>
 </html>
